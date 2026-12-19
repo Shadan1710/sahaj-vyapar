@@ -1,43 +1,67 @@
-# Sahaj Vyapar Business Advisor
+# Sahaj Vyapar – Business Advisor
 
-A mobile-first React + TypeScript prototype for first-time rural entrepreneurs in India. It turns a location, margin capital and business category into a plain-language market, feasibility and finance plan.
+Web app for first-time rural entrepreneurs in India. Combines local competitor analysis, feasibility scoring, SWOT, pricing/break-even, loan & EMI planning, multilingual voice (Hindi, Kannada, English), and downloadable PDF reports.
 
-## Run locally
+**Supports SDG 1, 5, 8, 9, 10.**
+
+**Team:** Shadan Ali, S Mohammed Kaif, Charan K C, Pawan Reddy  
+**Guide:** Dr. Mohammed Khurram, Dept. of CSE, BMSIT&M, 2026-27
+
+## Features (8 objectives)
+
+1. Location, capital and business category (typed or voice)
+2. Competitor map and competition level (Low / Medium / High)
+3. Feasibility score (0–100) and verdict
+4. SWOT analysis
+5. Pricing analysis and break-even
+6. Loan, EMI, moratorium and repayment schedule
+7. PDF report (download + read aloud)
+8. Voice input/output in Hindi, Kannada, English
+
+Plus: registration/login, saved reports, compare 2–3 categories, language toggle.
+
+**Golden rule:** All financial figures are calculated with deterministic Decimal math. The LLM only writes narrative text from numbers the code already computed. Figures are labelled *Calculated* or *Estimate*.
+
+## Tech stack
+
+| Layer | Stack |
+|-------|--------|
+| Frontend | React 18, TypeScript, Vite, Tailwind, React Router v6, TanStack Query, react-i18next, react-leaflet |
+| Backend | Python 3.11+, FastAPI, Uvicorn, Pydantic v2, SQLAlchemy 2.0, Alembic, ReportLab |
+| Database | Supabase (PostgreSQL) |
+
+## Quick start
+
+### Backend
 
 ```bash
+cd backend
+cp .env.example .env
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
+```
+
+API docs: http://localhost:8000/docs
+
+### Frontend
+
+```bash
+cd frontend
+cp .env.example .env
 npm install
 npm run dev
 ```
 
-The Vite app listens on port 3000.
+Set `VITE_USE_MOCKS=true` for offline UI.
 
-## Environment variables
+## Scheme rules
 
-Copy `.env.example` to `.env` when connecting a backend:
+- Margin 10% / agency 90%
+- Micro Finance ≤ ₹1,40,000; Term Loan ≤ ₹50,00,000
+- Default rate/tenure/moratorium are **illustrative placeholders**
 
-- `VITE_API_URL` — base URL for the future API, blank by default.
-- `VITE_USE_MOCKS` — `true` by default; set to `false` to route typed service calls to the API client.
+## Team
 
-## Mock vs real feature table
-
-| Feature | Current implementation | Backend-ready boundary |
-| --- | --- | --- |
-| Analysis and results | Realistic local mocks with simulated latency | `src/api/services/analysis.ts` |
-| Loan and EMI | Real client-side calculations | `src/lib/loanClassifier.ts`, `src/lib/emi.ts` |
-| Map | Static OSM-inspired mock map with labelled markers | `MarketView` can be replaced with Leaflet |
-| Voice | Browser Web Speech API placeholder with text fallback | `voiceService` interface |
-| Report | A4-style on-screen preview with browser download | `POST /api/analyses/:id/report` |
-| Login | Mock phone + OTP interaction | Future auth provider |
-| Saved reports | localStorage mock persistence | `GET /api/reports` |
-
-## Routes
-
-`/`, `/analyse`, `/results/:id`, `/results/:id/finance`, `/results/:id/report`, `/compare`, `/reports`, `/about`, and a translated 404 page.
-
-## Assumptions
-
-- Mock values are illustrative and should not be treated as lending advice.
-- A 10% margin contribution and 90% loan share are used for the scheme estimate.
-- Default interest rate and tenure are placeholders and must be confirmed with the lending agency.
-- Voice and map integrations are intentionally isolated so Bhashini and Leaflet can replace placeholders without changing product flows.
-- Report download uses a clean text/HTML download fallback in this frontend-only build.
+Shadan Ali, S Mohammed Kaif, Charan K C, Pawan Reddy  
+Guide: Dr. Mohammed Khurram, BMSIT&M, 2026-27
